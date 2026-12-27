@@ -1,73 +1,88 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-  <title>Life 14</title>
+  <meta name="theme-color" content="#17152f"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317152f'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='25' fill='%23ff4d8d'%3E14%3C/text%3E%3C/svg%3E"/>
+  <title>VIBE14 — Живи ярче</title>
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
   <div id="app">
     <header class="topbar">
-      <div class="brand"><span class="brandmark">14</span><div><b>LIFE 14</b><small id="dateLabel">MON · 08:00</small></div></div>
-      <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♪</button>
+      <button class="profile" id="profileBtn" aria-label="Профиль">
+        <span class="profile-face">:)</span>
+      </button>
+      <div class="brand"><b>VIBE<span>14</span></b><small id="dateLabel">ПН · 08:00</small></div>
+      <button class="icon-btn" id="soundBtn" aria-label="Звук">♫</button>
     </header>
 
     <main>
-      <section class="status-card" aria-label="Character status">
-        <div class="avatar"><div class="face">=</div><span class="level">LV. 1</span></div>
+      <section class="status-card">
+        <div class="level-ring"><div><b id="levelNum">7</b><small>LVL</small></div></div>
         <div class="bars">
           <div class="bar-row"><span class="bar-icon energy">ϟ</span><div class="track"><i id="energyBar"></i></div><b id="energyNum">80</b></div>
           <div class="bar-row"><span class="bar-icon mood">♥</span><div class="track mood-track"><i id="moodBar"></i></div><b id="moodNum">70</b></div>
           <div class="bar-row"><span class="bar-icon hunger">●</span><div class="track hunger-track"><i id="hungerBar"></i></div><b id="hungerNum">65</b></div>
         </div>
+        <button class="streak" id="streakBtn"><span>🔥</span><b id="streakNum">5</b></button>
       </section>
 
       <section class="scene-card">
+        <div class="live-pill"><span></span> LIVE</div>
         <div class="room" id="room">
-          <div class="window"><div class="sun"></div><div class="building b1"></div><div class="building b2"></div></div>
-          <div class="clock"><span id="clockHand"></span></div>
-          <div class="poster">GOALS</div>
+          <div class="neon-sign">NO<br><b>LIMITS</b></div>
+          <div class="window"><div class="sun"></div><div class="city c1"></div><div class="city c2"></div><div class="city c3"></div></div>
+          <div class="clock"><span></span></div>
           <div class="plant"><i></i><i></i><i></i><b></b></div>
           <div class="shelf"><span></span><span></span><span></span></div>
           <div class="desk"><div class="lamp"><i></i></div><div class="laptop"></div></div>
           <div class="bed"><div class="pillow"></div><div class="blanket"></div></div>
           <div class="rug"></div>
+          <div class="speaker s1"></div><div class="speaker s2"></div>
+
+          <div class="npc npc-a" id="npcA"><div class="npc-head"><i></i><b></b></div><div class="npc-hair"></div><div class="npc-body"></div><div class="npc-chat">Ура, челлендж!</div></div>
+          <div class="npc npc-b" id="npcB"><div class="npc-head"><i></i><b></b></div><div class="npc-hair"></div><div class="npc-body"></div><div class="npc-chat">Видос это взорвёт 🔥</div></div>
+
           <div class="character" id="character"><div class="hair"></div><div class="head"><i></i><b></b></div><div class="body"></div><div class="arm left"></div><div class="arm right"></div><div class="legs"></div></div>
+          <div class="like-burst" id="likeBurst">♥ <b>+1K</b></div>
           <div class="toast" id="toast"></div>
         </div>
-        <div class="location"><span>14th floor · Apt. 14B</span><b id="dayType">Monday</b></div>
+        <div class="location"><span><b>14B</b> · SKY DISTRICT</span><div class="audience">👁 <b id="viewerCount">1.2K</b></div></div>
+      </section>
+
+      <section class="trend-card">
+        <div class="trend-top"><span>🔥 TRENDING NOW</span><b id="trendTime">00:42</b></div>
+        <button class="trend" id="trendBtn">
+          <div class="trend-thumb"><span>⚡</span></div>
+          <div class="trend-info"><b id="trendTitle">14-секундный вайб</b><small id="trendText">Сними импровизированный танец</small></div>
+          <div class="trend-reward"><b>+250</b><small>◉</small></div>
+        </button>
       </section>
 
       <section class="quest-card">
-        <div class="quest-head"><span>DAILY GOALS</span><b id="progressLabel">0 / 3</b></div>
+        <div class="quest-head"><span>ДНЕВНАЯ МИССИЯ</span><b id="progressLabel">1 / 3</b></div>
         <div class="goals">
-          <button class="goal done" data-goal="breakfast"><span class="check">✓</span><div><b>Start the day</b><small>Eat breakfast</small></div><em>+10</em></button>
-          <button class="goal" data-goal="work"><span class="check">○</span><div><b>Make progress</b><small>Complete one task</small></div><em>+20</em></button>
-          <button class="goal" data-goal="social"><span class="check">○</span><div><b>Stay connected</b><small>Message a friend</small></div><em>+15</em></button>
+          <button class="goal done" data-goal="breakfast"><span class="check">✓</span><div><b>Доброе утро</b><small>Завтрак и зарядка</small></div><em>+10</em></button>
+          <button class="goal" data-goal="work"><span class="check">○</span><div><b>Создай контент</b><small>Снять или смонтировать</small></div><em>+20</em></button>
+          <button class="goal" data-goal="social"><span class="check">○</span><div><b>Стать ближе</b><small>Поговорить с NPC</small></div><em>+15</em></button>
         </div>
       </section>
 
-      <nav class="actions" aria-label="Actions">
-        <button data-action="eat"><span class="action-icon">🍳</span><b>Eat</b></button>
-        <button data-action="work"><span class="action-icon">💻</span><b>Work</b></button>
-        <button data-action="rest"><span class="action-icon">☾</span><b>Rest</b></button>
-        <button data-action="social"><span class="action-icon">💬</span><b>Social</b></button>
+      <nav class="actions">
+        <button data-action="eat"><span class="action-icon">🥑</span><b>Ланч</b></button>
+        <button data-action="create"><span class="action-icon">📹</span><b>Снять</b></button>
+        <button data-action="rest"><span class="action-icon">☾</span><b>Пауза</b></button>
+        <button data-action="social"><span class="action-icon">💬</span><b>NPC</b></button>
       </nav>
     </main>
 
     <div class="modal" id="modal">
-      <div class="modal-sheet">
-        <button class="close" id="closeModal">×</button>
-        <div class="modal-icon" id="modalIcon">💻</div>
-        <h2 id="modalTitle">Focus session</h2>
-        <p id="modalText">Take a small step toward your goal.</p>
-        <div class="reward" id="reward">+20 coins</div>
-        <button class="primary" id="modalAction">Continue</button>
-      </div>
+      <div class="modal-sheet"><button class="close" id="closeModal">×</button><div class="modal-icon" id="modalIcon">📹</div><h2 id="modalTitle">Создай момент</h2><p id="modalText">Твой следующий ролик может стать вирусным.</p><div class="reward" id="reward">+250 просмотров</div><button class="primary" id="modalAction">Сделать запись</button></div>
     </div>
 
-    <div class="bottom-safe"><div class="wallet">◉ <b id="coins">240</b></div><div class="xp"><span>XP</span><div class="track"><i id="xpBar"></i></div></div></div>
+    <div class="bottom-safe"><div class="wallet">◉ <b id="coins">240</b></div><div class="xp"><span>VIP 7</span><div class="track"><i id="xpBar"></i></div></div><button class="shop" id="shopBtn">＋</button></div>
   </div>
   <script src="game.js"></script>
 </body>
