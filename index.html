@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
+  <title>Life 14</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brandmark">14</span><div><b>LIFE 14</b><small id="dateLabel">MON · 08:00</small></div></div>
+      <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♪</button>
+    </header>
+
+    <main>
+      <section class="status-card" aria-label="Character status">
+        <div class="avatar"><div class="face">=</div><span class="level">LV. 1</span></div>
+        <div class="bars">
+          <div class="bar-row"><span class="bar-icon energy">ϟ</span><div class="track"><i id="energyBar"></i></div><b id="energyNum">80</b></div>
+          <div class="bar-row"><span class="bar-icon mood">♥</span><div class="track mood-track"><i id="moodBar"></i></div><b id="moodNum">70</b></div>
+          <div class="bar-row"><span class="bar-icon hunger">●</span><div class="track hunger-track"><i id="hungerBar"></i></div><b id="hungerNum">65</b></div>
+        </div>
+      </section>
+
+      <section class="scene-card">
+        <div class="room" id="room">
+          <div class="window"><div class="sun"></div><div class="building b1"></div><div class="building b2"></div></div>
+          <div class="clock"><span id="clockHand"></span></div>
+          <div class="poster">GOALS</div>
+          <div class="plant"><i></i><i></i><i></i><b></b></div>
+          <div class="shelf"><span></span><span></span><span></span></div>
+          <div class="desk"><div class="lamp"><i></i></div><div class="laptop"></div></div>
+          <div class="bed"><div class="pillow"></div><div class="blanket"></div></div>
+          <div class="rug"></div>
+          <div class="character" id="character"><div class="hair"></div><div class="head"><i></i><b></b></div><div class="body"></div><div class="arm left"></div><div class="arm right"></div><div class="legs"></div></div>
+          <div class="toast" id="toast"></div>
+        </div>
+        <div class="location"><span>14th floor · Apt. 14B</span><b id="dayType">Monday</b></div>
+      </section>
+
+      <section class="quest-card">
+        <div class="quest-head"><span>DAILY GOALS</span><b id="progressLabel">0 / 3</b></div>
+        <div class="goals">
+          <button class="goal done" data-goal="breakfast"><span class="check">✓</span><div><b>Start the day</b><small>Eat breakfast</small></div><em>+10</em></button>
+          <button class="goal" data-goal="work"><span class="check">○</span><div><b>Make progress</b><small>Complete one task</small></div><em>+20</em></button>
+          <button class="goal" data-goal="social"><span class="check">○</span><div><b>Stay connected</b><small>Message a friend</small></div><em>+15</em></button>
+        </div>
+      </section>
+
+      <nav class="actions" aria-label="Actions">
+        <button data-action="eat"><span class="action-icon">🍳</span><b>Eat</b></button>
+        <button data-action="work"><span class="action-icon">💻</span><b>Work</b></button>
+        <button data-action="rest"><span class="action-icon">☾</span><b>Rest</b></button>
+        <button data-action="social"><span class="action-icon">💬</span><b>Social</b></button>
+      </nav>
+    </main>
+
+    <div class="modal" id="modal">
+      <div class="modal-sheet">
+        <button class="close" id="closeModal">×</button>
+        <div class="modal-icon" id="modalIcon">💻</div>
+        <h2 id="modalTitle">Focus session</h2>
+        <p id="modalText">Take a small step toward your goal.</p>
+        <div class="reward" id="reward">+20 coins</div>
+        <button class="primary" id="modalAction">Continue</button>
+      </div>
+    </div>
+
+    <div class="bottom-safe"><div class="wallet">◉ <b id="coins">240</b></div><div class="xp"><span>XP</span><div class="track"><i id="xpBar"></i></div></div></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
